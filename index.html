@@ -283,12 +283,12 @@ html,body{font-family:var(--hc-font);font-size:13px;line-height:1.5}body button,
         <p class="hc25-login-intro">Masuk menggunakan akun Holiday Challenge Anda.</p>
         <div class="h32-tabs" role="tablist"><button type="button" role="tab" data-login32="gtk" onclick="app.switchLogin32('gtk')"><i data-lucide="contact"></i> GTK</button><button type="button" role="tab" data-login32="siswa" onclick="app.switchLogin32('siswa')"><i data-lucide="graduation-cap"></i> Siswa</button></div><form onsubmit="app.login(event)" class="hc25-login-form">
           <div class="hc-field"><label for="hc-user">Username</label><div class="hc25-input-wrap"><i data-lucide="user-round"></i><input id="hc-user" name="username" class="hc-input" placeholder="Masukkan username" autocomplete="username" required></div></div>
-          <div class="hc-field"><label for="hc-pass">Password / PIN</label><div class="hc25-input-wrap"><i data-lucide="lock-keyhole"></i><input id="hc-pass" oninput="app.mask32(this)" name="password" type="password" class="hc-input" placeholder="Masukkan password / PIN" autocomplete="current-password" required><span id="h32-cal" hidden><button type="button" class="h32-calendar" onclick="app.calendar32()" title="Pilih tanggal" aria-label="Pilih tanggal"><i data-lucide="calendar-days"></i></button><input id="h32-date" type="date" tabindex="-1" onchange="app.date32(this.value)"></span><button type="button" class="hc25-eye" onclick="app.toggleLoginPassword25()" title="Lihat password" aria-label="Lihat password" aria-pressed="false"><i data-lucide="eye"></i></button></div></div>
+          <div class="hc-field"><label for="hc-pass" id="hc-pass-label">Password / PIN</label><div class="hc25-input-wrap"><i data-lucide="lock-keyhole"></i><input id="hc-pass" oninput="app.mask32(this)" name="password" type="password" class="hc-input" placeholder="Masukkan password / PIN" autocomplete="current-password" required><span id="h32-cal" hidden><button type="button" class="h32-calendar" onclick="app.calendar32()" title="Pilih tanggal" aria-label="Pilih tanggal"><i data-lucide="calendar-days"></i></button><input id="h32-date" type="date" tabindex="-1" onchange="app.date32(this.value)"></span><button type="button" class="hc25-eye" onclick="app.toggleLoginPassword25()" title="Lihat password" aria-label="Lihat password" aria-pressed="false"><i data-lucide="eye"></i></button></div></div>
           <small id="h32-hint"></small><button type="button" id="h32-alt" hidden onclick="app.alt32()"></button><p id="login-error" role="alert" aria-live="polite"></p>
           <button class="hc-btn hc25-submit" type="submit"><span>Masuk ke akun</span><i data-lucide="arrow-right"></i></button>
         </form>
-        <div class="hc25-demo"><div class="hc25-demo-head"><i data-lucide="flask-conical"></i><div><b>Akun demo</b><small>Pilih untuk mengisi kredensial otomatis.</small></div></div><div class="hc25-demo-grid"><button type="button" onclick="app.fillLogin('admin','admin')"><i data-lucide="shield-check"></i> Admin</button><button type="button" onclick="app.fillLogin('gtk','1234')"><i data-lucide="users"></i> GTK</button><button type="button" onclick="app.fillLogin('GRU-01','1234')"><i data-lucide="presentation"></i> Wali Kelas</button><button type="button" onclick="app.fillLogin('MRD-7A01','1234')"><i data-lucide="graduation-cap"></i> Murid</button></div><p>Data dummy tersimpan di browser. Jangan gunakan data asli.</p></div>
-        <footer class="hc25-login-footer">MENTARI Holiday Challenge <span>·</span> V3.5 Standalone Demo</footer>
+        <div class="hc25-demo"><div class="hc25-demo-head"><i data-lucide="flask-conical"></i><div><b>Akun Demo Siswa</b><small>Pilih untuk mengisi kredensial siswa otomatis.</small></div></div><div class="hc25-demo-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button type="button" onclick="app.fillLogin('1234','01/01/2002')"><i data-lucide="graduation-cap"></i> Kelas VII</button><button type="button" onclick="app.fillLogin('12345','01/01/2001')"><i data-lucide="graduation-cap"></i> Kelas VIII</button><button type="button" onclick="app.fillLogin('12346','01/01/2000')"><i data-lucide="graduation-cap"></i> Kelas IX</button></div><p>Data dummy tersimpan di browser. Jangan gunakan data asli.</p></div>
+        <footer class="hc25-login-footer">MENTARI Holiday Challenge <span>·</span> V3.7 Standalone Demo</footer>
       </div>
     </main>
   </div>
@@ -4939,7 +4939,29 @@ html,body{font-family:var(--hc-font);font-size:13px;line-height:1.5}body button,
       db.students.forEach((s,i)=>{s.classId??=db.classes.find(c=>c.nama===s.kelas)?.id||'';s.nipd??='2026'+String(i+1).padStart(5,'0');s.nisn??='';s.status??='Aktif'});
       db.teachers.forEach(t=>{t.status??='Aktif';t.nip??=''});
       if(!db.teachers.some(t=>t.id==='GTK-DEMO'))db.teachers.push({id:'GTK-DEMO',nama:'GTK Monitoring',role:'gtk',kelasBinaan:'ALL',status:'Aktif',nip:''});
-      db.users??=[{id:'USR-ADMIN',username:'admin',password:'admin',role:'admin',refId:'ADM-01',status:'Aktif'},...db.students.map(s=>({id:'USR-'+s.id,username:s.id,password:'1234',role:'murid',refId:s.id,status:'Aktif'})),...db.teachers.filter(t=>t.role!=='admin').map(t=>({id:'USR-'+t.id,username:t.id==='GTK-DEMO'?'gtk':t.id,password:'1234',role:t.role,refId:t.id,status:'Aktif'}))];
+      db.users??=[{id:'USR-ADMIN',username:'admin',password:'admin123',role:'admin',refId:'ADM-01',status:'Aktif'},...db.students.map(s=>({id:'USR-'+s.id,username:s.id,password:'1234',role:'murid',refId:s.id,status:'Aktif'})),...db.teachers.filter(t=>t.role!=='admin').map(t=>({id:'USR-'+t.id,username:t.id==='GTK-DEMO'?'gtk':t.id==='GRU-01'?'wali':t.id,password:t.id==='GTK-DEMO'?'gtk123':t.id==='GRU-01'?'wali123':'1234',role:t.role,refId:t.id,status:'Aktif'}))];
+      // Migrate existing demo credentials once, without resetting other data.
+      if(!db.demoCredentials36){
+        for(const [id,role,refId,username,password] of [['USR-ADMIN','admin','ADM-01','admin','admin123'],['USR-GRU-01','wali_kelas','GRU-01','wali','wali123'],['USR-GTK-DEMO','gtk','GTK-DEMO','gtk','gtk123']]){
+          let u=db.users.find(x=>x.id===id)||db.users.find(x=>x.role===role&&x.refId===refId);
+          if(!u){u={id,role,refId,status:'Aktif'};db.users.push(u)}
+          Object.assign(u,{username,password,status:'Aktif'});
+        }
+        db.demoCredentials36=true;
+      }
+      // V3.7: grade-specific demo accounts. Preserve existing journals and IDs.
+      if(!db.demoStudentCredentials37){
+        for(const [refId,username,birthDate] of [['MRD-7A01','1234','2002-01-01'],['MRD-8A01','12345','2001-01-01'],['MRD-9A01','12346','2000-01-01']]){
+          const student=db.students.find(x=>x.id===refId);
+          if(!student)continue;
+          const password=birthDate.split('-').reverse().join('/');
+          let u=db.users.find(x=>x.role==='murid'&&x.refId===refId);
+          if(!u){u={id:'USR-'+refId,role:'murid',refId};db.users.push(u)}
+          Object.assign(u,{username,password,status:'Aktif',holidayStatus:'Aktif'});
+          Object.assign(student,{nipd:username,birthDate,status:'Aktif'});
+        }
+        db.demoStudentCredentials37=true;
+      }
       db.school??={nama:'SMP IT Mentari Ilmu Karawang',npsn:'',alamat:'Karawang',logo:'https://mentariilmu.org/logo.png',kepala:''};
       db.years??=[{id:'AY-2026',nama:'2026/2027',status:'Aktif'}];
       db.programs??=[{id:'HC-2026-1',nama:'Holiday Challenge Semester 1',yearId:'AY-2026',semester:'1',status:'Aktif',participants:db.students.map(s=>s.id)}];db.activeProgramId??=db.programs[0].id;db.archives??={};db.audit??=[];
@@ -5466,11 +5488,11 @@ html,body{font-family:var(--hc-font);font-size:13px;line-height:1.5}body button,
     const save32=DataService.save.bind(DataService);DataService.save=function(db){split32(db);return save32(db)};
     const load32=DataService.load.bind(DataService);DataService.load=()=>split32(load32());
     DataService.save(app.db);
-    app.loginTab32='gtk';app.loginPlain32=false;
+    app.loginTab32='siswa';app.loginPlain32=false;
     app.switchLogin32=function(tab){this.loginTab32=tab;this.loginPlain32=false;const p=document.getElementById('hc-pass');p.value='';document.getElementById('hc-user').value='';if(p.type==='text')this.toggleLoginPassword25();document.getElementById('login-error').textContent='';this.loginUI32()};
-    app.loginUI32=function(){const s=this.loginTab32==='siswa',date=s&&!this.loginPlain32,p=document.getElementById('hc-pass');p.placeholder=date?'DD/MM/YYYY':'Masukkan password';p.inputMode=date?'numeric':'text';document.getElementById('h32-cal').hidden=!date;document.getElementById('h32-alt').hidden=!s;document.getElementById('h32-alt').textContent=this.loginPlain32?'Gunakan format tanggal':'Gunakan password biasa';document.getElementById('h32-hint').textContent=date?'Ketik tanggal lahir dengan format DD/MM/YYYY.':'Masukkan password akun yang terdaftar.';document.querySelectorAll('[data-login32]').forEach(b=>{b.classList.toggle('on',b.dataset.login32===this.loginTab32);b.setAttribute('aria-selected',String(b.dataset.login32===this.loginTab32))});this.refreshIcons()};
-    app.mask32=function(el){if(this.loginTab32!=='siswa'||this.loginPlain32)return;const d=el.value.replace(/\D/g,'').slice(0,8);el.value=[d.slice(0,2),d.slice(2,4),d.slice(4)].filter(Boolean).join('/')};
-    app.calendar32=function(){const d=document.getElementById('h32-date');try{d.showPicker()}catch{d.focus();d.click()}};
+    app.loginUI32=function(){const s=this.loginTab32==='siswa',date=s&&!this.loginPlain32,p=document.getElementById('hc-pass');p.placeholder=date?'DD/MM/YYYY':'Masukkan password';p.inputMode=date?'numeric':'text';document.getElementById('hc-pass-label').textContent=date?'Password (Tanggal Lahir)':'Password / PIN';if(date)p.maxLength=10;else p.removeAttribute('maxlength');document.getElementById('h32-cal').hidden=!date;document.getElementById('h32-alt').hidden=!s;document.getElementById('h32-alt').textContent=this.loginPlain32?'Gunakan format tanggal':'Gunakan password biasa';document.getElementById('h32-hint').textContent=date?'Ketik tanggal lahir dengan format DD/MM/YYYY.':'Masukkan password akun yang terdaftar.';document.querySelectorAll('[data-login32]').forEach(b=>{b.classList.toggle('on',b.dataset.login32===this.loginTab32);b.setAttribute('aria-selected',String(b.dataset.login32===this.loginTab32))});this.refreshIcons()};
+    app.mask32=function(el){if(this.loginTab32!=='siswa'||this.loginPlain32)return;const d=el.value.replace(/\D/g,'').slice(0,8);el.value=[d.slice(0,2),d.slice(2,4),d.slice(4)].filter(Boolean).join('/');const cal=document.getElementById('h32-date');cal.value=d.length===8?`${d.slice(4)}-${d.slice(2,4)}-${d.slice(0,2)}`:''};
+    app.calendar32=function(){const d=document.getElementById('h32-date');const v=document.getElementById('hc-pass').value;d.value=/^\d{2}\/\d{2}\/\d{4}$/.test(v)?v.split('/').reverse().join('-'):'';try{d.showPicker()}catch{d.focus();d.click()}};
     app.date32=function(v){if(v)document.getElementById('hc-pass').value=v.split('-').reverse().join('/')};
     app.alt32=function(){this.loginPlain32=!this.loginPlain32;document.getElementById('hc-pass').value='';this.loginUI32()};
     const fill32=app.fillLogin;app.fillLogin=function(u,p){const a=this.db.users.find(x=>x.username===u);this.switchLogin32(a?.role==='murid'?'siswa':'gtk');if(a?.role==='murid'&&!/^\d{2}\/\d{2}\/\d{4}$/.test(a.password)){this.loginPlain32=true;this.loginUI32()}return fill32.call(this,u,a?.password??p)};
