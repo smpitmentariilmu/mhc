@@ -297,8 +297,8 @@ html,body{font-family:var(--hc-font);font-size:13px;line-height:1.5}body button,
           <small id="h32-hint"></small><button type="button" id="h32-alt" hidden onclick="app.alt32()"></button><p id="login-error" role="alert" aria-live="polite"></p>
           <button class="hc-btn hc25-submit" type="submit"><span>Masuk ke akun</span><i data-lucide="arrow-right"></i></button>
         </form>
-        <div class="hc25-demo"><div class="hc25-demo-head"><i data-lucide="flask-conical"></i><div><b>Akun Demo Siswa</b><small>Pilih untuk mengisi kredensial siswa otomatis.</small></div></div><div class="hc25-demo-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button type="button" onclick="app.fillLogin('1234','01/01/2002')"><i data-lucide="graduation-cap"></i> Kelas VII</button><button type="button" onclick="app.fillLogin('12345','01/01/2001')"><i data-lucide="graduation-cap"></i> Kelas VIII</button><button type="button" onclick="app.fillLogin('12346','01/01/2000')"><i data-lucide="graduation-cap"></i> Kelas IX</button></div><p>Data dummy tersimpan di browser. Jangan gunakan data asli.</p></div>
-        <footer class="hc25-login-footer">MENTARI Holiday Challenge <span>·</span> V3.9</footer>
+        <div class="hc25-demo"><div class="hc25-demo-head"><i data-lucide="flask-conical"></i><div><b>Akun Demo Siswa</b><small>Pilih tingkat dan kelompok siswa.</small></div></div><div class="hc25-demo-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" onclick="app.fillLogin('1234','01/01/2002')"><i data-lucide="graduation-cap"></i> VII Ikhwan</button><button type="button" onclick="app.fillLogin('12347','01/01/2002')"><i data-lucide="graduation-cap"></i> VII Akhwat</button><button type="button" onclick="app.fillLogin('12345','01/01/2001')"><i data-lucide="graduation-cap"></i> VIII Ikhwan</button><button type="button" onclick="app.fillLogin('12348','01/01/2001')"><i data-lucide="graduation-cap"></i> VIII Akhwat</button><button type="button" onclick="app.fillLogin('12346','01/01/2000')"><i data-lucide="graduation-cap"></i> IX Ikhwan</button><button type="button" onclick="app.fillLogin('12349','01/01/2000')"><i data-lucide="graduation-cap"></i> IX Akhwat</button></div><p>Data dummy tersimpan di browser. Jangan gunakan data asli.</p></div>
+        <footer class="hc25-login-footer">MENTARI Holiday Challenge <span>·</span> V3.10</footer>
       </div>
     </main>
   </div>
@@ -4921,8 +4921,8 @@ html,body{font-family:var(--hc-font);font-size:13px;line-height:1.5}body button,
         db.demoCredentials36=true;
       }
       // V3.7: grade-specific demo accounts. Preserve existing journals and IDs.
-      if(!db.demoStudentCredentials37){
-        for(const [refId,username,birthDate] of [['MRD-7A01','1234','2002-01-01'],['MRD-8A01','12345','2001-01-01'],['MRD-9A01','12346','2000-01-01']]){
+      if(!db.demoStudentCredentials310){
+        for(const [refId,username,birthDate] of [['MRD-7A01','1234','2002-01-01'],['MRD-8A01','12345','2001-01-01'],['MRD-9A01','12346','2000-01-01'],['MRD-7B01','12347','2002-01-01'],['MRD-8B01','12348','2001-01-01'],['MRD-9B01','12349','2000-01-01']]){
           const student=db.students.find(x=>x.id===refId);
           if(!student)continue;
           const password=birthDate.split('-').reverse().join('/');
@@ -4931,7 +4931,7 @@ html,body{font-family:var(--hc-font);font-size:13px;line-height:1.5}body button,
           Object.assign(u,{username,password,status:'Aktif',holidayStatus:'Aktif'});
           Object.assign(student,{nipd:username,birthDate,status:'Aktif'});
         }
-        db.demoStudentCredentials37=true;
+        db.demoStudentCredentials310=true;
       }
       db.school??={nama:'SMP IT Mentari Ilmu Karawang',npsn:'',alamat:'Karawang',logo:'https://mentariilmu.org/logo.png',kepala:''};
       db.years??=[{id:'AY-2026',nama:'2026/2027',status:'Aktif'}];
